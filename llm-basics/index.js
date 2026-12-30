@@ -11,7 +11,7 @@ const readLine = rl.createInterface({
 });
 const llm = new ChatGroq({
   model: "openai/gpt-oss-120b",
-  apiKey: process.env.GROQ_API_KEYy,
+  apiKey: process.env.GROQ_API_KEY,
 });
 
 while (true) {
@@ -26,6 +26,5 @@ while (true) {
   for await (const chunk of response) {
     process.stdout.write(chunk.content);
   }
-
-  console.log(response);
+  process.stdout.write("\n");
 }
