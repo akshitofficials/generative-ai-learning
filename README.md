@@ -72,7 +72,7 @@ node src/ingest.js
 node src/ask.js
 ```
 
-Edit the question in `src/ask.js` to test the application. Example: "How many paid leaves does an employee get per year?" Expected answer: 24. The current script contains an unrelated question to demonstrate the fallback behavior.
+Edit the question in `src/ask.js` to test the application. Example: "How many paid leaves does an employee get per year?" Expected answer: 24. The default question demonstrates an answer grounded in the handbook. Try an unrelated question to test the fallback behavior.
 
 ## Learning resource
 
