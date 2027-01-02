@@ -1,7 +1,7 @@
 import getLlmResponse from "./llm.js";
 import { getVectorStore } from "./pinecone.js";
 
-let question = "what is project akshit";
+let question = "How many paid leaves does an employee get per year?";
 
 let vectorStore = await getVectorStore();
 
