@@ -1,60 +1,82 @@
 # Generative AI Learning
 
-![Status](https://img.shields.io/badge/Status-Learning_in_Progress-92702C?style=for-the-badge)
+![Status](https://img.shields.io/badge/Course-Completed-92702C?style=for-the-badge)
 
-A hands-on learning repository exploring Generative AI with JavaScript, Node.js, LangChain and Groq. This repository documents my progress as a MERN stack developer learning to build LLM-powered applications.
+Hands-on Generative AI coursework using JavaScript, Node.js, LangChain, Groq and Pinecone. Includes a terminal-based LLM demo and a PDF-based Retrieval-Augmented Generation (RAG) application.
 
-## Current implementation
+## Repository structure
 
-- Groq API integration using LangChain's `ChatGroq`.
-- Terminal-based user input using Node.js readline.
-- Streaming model responses using asynchronous iteration.
-- Environment-based API key configuration.
+- `llm-basics/` — LLM integration and streaming responses.
+- `rag-project/` — PDF ingestion, embeddings, vector search and grounded question answering.
 
-## Learning roadmap
+## Course topics covered
 
-- [x] Generative AI and LLM fundamentals
-- [x] Tokenization and transformer fundamentals
-- [x] LLM API integration
-- [x] Streaming responses
-- [ ] Chat history and memory
-- [ ] Prompt engineering
-- [ ] Context windows
-- [ ] Embeddings and vector databases
-- [ ] Retrieval-Augmented Generation (RAG)
-- [ ] Document question-answering application
+- Generative AI, LLMs, tokenization and transformers
+- LLM APIs, streaming, chat memory concepts and prompt engineering
+- Tokens and context windows
+- Embeddings, vector databases, similarity search and RAG
 
-## Tech stack
+## RAG workflow
 
-JavaScript · Node.js · LangChain · Groq · dotenv
+PDF → text chunks (500 characters, 100 overlap) → multilingual-e5-large embeddings → Pinecone → top 3 similar chunks → Groq LLM → context-based answer.
+
+The included NovaByte employee handbook is fictional practice data. The prompt instructs the model to answer only from retrieved context or say "I don't know".
 
 ## Getting started
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/akshitofficials/generative-ai-learning.git
 cd generative-ai-learning
-npm install
 ```
 
-Create a `.env` file in the root directory:
-
-```env
-GROQ_API_KEYy=your_groq_api_key
-```
-
-The variable name above matches the current implementation. Never commit your actual API key.
-
-Run the application:
+### LLM basics
 
 ```bash
-node index.js
+cd llm-basics
+npm ci
 ```
 
-Enter a message in the terminal to receive a streamed response. Press Ctrl+C to exit.
+Create a local `.env` containing `GROQ_API_KEY=your_key`, then run `node index.js`. Press Ctrl+C to exit.
+
+### PDF RAG application
+
+From the repository root:
+
+```bash
+cd rag-project
+npm ci --legacy-peer-deps
+```
+
+Create a local `.env`:
+
+```env
+GROQ_API_KEY=your_groq_key
+PINECONE_API_KEY=your_pinecone_key
+PINECONE_INDEX=company-policy
+```
+
+Never commit actual API keys.
+
+Create the index once if it does not already exist (1024 dimensions, cosine metric):
+
+```bash
+node src/createindex.js
+```
+
+Ingest the sample PDF once, then run the question-answering script:
+
+```bash
+node src/ingest.js
+node src/ask.js
+```
+
+Edit the question in `src/ask.js` to test the application. Example: "How many paid leaves does an employee get per year?" Expected answer: 24. The current script contains an unrelated question to demonstrate the fallback behavior.
 
 ## Learning resource
 
-Following the Generative AI course by Sheryians Coding School, with hands-on practice and incremental updates.
+Generative AI Full Course by Sheryians Coding School. This repository contains tutorial-based practice, not a production-ready application.
 
 ## Author
 
